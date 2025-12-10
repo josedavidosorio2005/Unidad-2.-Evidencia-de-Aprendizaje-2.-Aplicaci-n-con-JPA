@@ -122,7 +122,7 @@ public class ProductoFacade {
             "SELECT p FROM Producto p WHERE p.codigo = :codigo", Producto.class);
         query.setParameter("codigo", codigo);
         List<Producto> resultados = query.getResultList();
-        return resultados.isEmpty() ? null : resultados.getFirst();
+        return resultados.isEmpty() ? null : resultados.get(0);
     }
     
     /**

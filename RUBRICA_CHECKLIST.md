@@ -1,27 +1,37 @@
 # 📝 RÚBRICA DE EVALUACIÓN - CHECKLIST
 
+## 📌 Resumen de Entregables
+
+| # | Entregable | Puntos | Estado |
+|---|-----------|--------|--------|
+| 1 | Backup de Base de Datos PostgreSQL | 20 pts | ✅ Completado |
+| 2 | Proyecto Java Web con CRUD JPA | 50 pts | ✅ Completado |
+| 3 | Video explicativo | 30 pts | ⏳ Pendiente |
+
+---
+
 ## Criterio 1: Mapeo BD (30 puntos)
 
 ### ✅ Idóneo (30 pts)
-- [x] Entidad JPA `Producto.java` con anotaciones correctas
+- [x] Entidad JPA `Ingrediente.java` con anotaciones correctas
 - [x] Mapeo completo de todos los campos de la tabla
 - [x] Uso de `@Entity`, `@Table`, `@Id`, `@GeneratedValue`
 - [x] Tipos de datos correctamente mapeados
-- [x] Named Queries implementadas
-- [x] Métodos del ciclo de vida JPA (`@PrePersist`, `@PreUpdate`)
+- [x] Named Queries implementadas (`@NamedNativeQueries`)
 - [x] Archivo `persistence.xml` configurado correctamente
 - [x] Organización en paquetes: `com.universidad.modelo`
 
 ### Archivos Relacionados:
-- ✅ `src/main/java/com/universidad/modelo/Producto.java`
+- ✅ `src/main/java/com/universidad/modelo/Ingrediente.java`
 - ✅ `src/main/resources/META-INF/persistence.xml`
+- ✅ `database/sabor_paisa_db.sql` (Backup de BD)
 
 ---
 
 ## Criterio 2: Construcción de Servlet (30 puntos)
 
 ### ✅ Completo (30 pts)
-- [x] Servlet `ProductoServlet.java` creado
+- [x] Servlet `IngredienteServlet.java` creado
 - [x] Anotación `@WebServlet` configurada
 - [x] Método `doGet()` implementado para SELECT y formularios
 - [x] Método `doPost()` implementado para INSERT y UPDATE
@@ -33,23 +43,23 @@
 - [x] Redirección de vistas correcta
 
 ### Métodos Implementados:
-- ✅ `listarProductos()` - SELECT
-- ✅ `crearProducto()` - INSERT
-- ✅ `actualizarProducto()` - UPDATE
-- ✅ `eliminarProducto()` - DELETE
+- ✅ `listarIngredientes()` - SELECT
+- ✅ `crearIngrediente()` - INSERT
+- ✅ `actualizarIngrediente()` - UPDATE
+- ✅ `eliminarIngrediente()` - DELETE
 - ✅ `mostrarFormularioNuevo()` - Vista para CREATE
 - ✅ `mostrarFormularioEditar()` - Vista para UPDATE
-- ✅ `verDetalleProducto()` - Vista detalle
+- ✅ `verDetalle()` - Vista detalle
 
 ### Archivos Relacionados:
-- ✅ `src/main/java/com/universidad/servlet/ProductoServlet.java`
+- ✅ `src/main/java/com/universidad/servlet/IngredienteServlet.java`
 
 ---
 
 ## Criterio 3: Archivos EJB (30 puntos)
 
 ### ✅ Completo (30 pts)
-- [x] EJB Session Bean `ProductoFacade.java` creado
+- [x] EJB Session Bean `IngredienteFacade.java` creado
 - [x] Anotación `@Stateless` presente
 - [x] Inyección de `EntityManager` con `@PersistenceContext`
 - [x] Método `crear()` para INSERT implementado
@@ -57,22 +67,22 @@
 - [x] Método `eliminar()` para DELETE implementado
 - [x] Método `buscarTodos()` para SELECT implementado
 - [x] Método `buscarPorId()` implementado
-- [x] Métodos adicionales (búsqueda por nombre, categoría, etc.)
+- [x] Métodos adicionales (búsqueda por nombre, bajo stock)
 - [x] Patrón Facade correctamente implementado
 - [x] Organización en paquete: `com.universidad.ejb`
 
 ### Métodos del EJB:
-- ✅ `crear(Producto)` - Persistir nuevo producto
-- ✅ `editar(Producto)` - Actualizar producto
-- ✅ `eliminar(Producto)` - Eliminar producto
-- ✅ `buscarTodos()` - Listar todos
+- ✅ `crear(Ingrediente)` - Persistir nuevo ingrediente
+- ✅ `editar(Ingrediente)` - Actualizar ingrediente
+- ✅ `eliminar(Long)` - Eliminar ingrediente por ID
+- ✅ `buscarTodos()` - Listar todos los ingredientes
 - ✅ `buscarPorId(Long)` - Buscar por ID
 - ✅ `buscarPorNombre(String)` - Buscar por nombre
-- ✅ `buscarPorCategoria(String)` - Buscar por categoría
-- ✅ `buscarActivos()` - Productos activos
+- ✅ `buscarBajoStock()` - Ingredientes con stock bajo
+- ✅ `contar()` - Contar total de ingredientes
 
 ### Archivos Relacionados:
-- ✅ `src/main/java/com/universidad/ejb/ProductoFacade.java`
+- ✅ `src/main/java/com/universidad/ejb/IngredienteFacade.java`
 
 ---
 
@@ -93,9 +103,9 @@
 
 #### Vistas JSP:
 - [x] `index.jsp` - Página principal
-- [x] `productos/listar.jsp` - Lista de productos
-- [x] `productos/formulario.jsp` - Formulario CRUD
-- [x] `productos/detalle.jsp` - Detalle de producto
+- [x] `ingredientes/listar.jsp` - Lista de ingredientes
+- [x] `ingredientes/formulario.jsp` - Formulario CRUD
+- [x] `ingredientes/detalle.jsp` - Detalle de ingrediente
 - [x] `error.jsp` - Manejo de errores
 
 #### Estilos:

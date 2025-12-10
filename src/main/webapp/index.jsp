@@ -130,31 +130,42 @@
 </head>
 <body>
     <div class="container">
-        <h1>🥘 Sistema de Gestión de Ingredientes - Sabor Paisa</h1>
+        <h1>🥘 Sistema de Gestión - Sabor Paisa</h1>
         <p class="subtitle">Aplicación Web con Java Persistence API (JPA)</p>
         
         <div class="btn-container">
             <a href="${pageContext.request.contextPath}/ingredientes?accion=listar" class="btn btn-primary">
-                📋 Ver Todos los Ingredientes
+                🥗 Gestionar Ingredientes
             </a>
-            <a href="${pageContext.request.contextPath}/ingredientes?accion=nuevo" class="btn btn-secondary">
-                ➕ Crear Nuevo Ingrediente
+            <a href="${pageContext.request.contextPath}/productos?accion=listar" class="btn btn-secondary">
+                📦 Gestionar Productos
             </a>
         </div>
         
         <div class="features">
-            <h3>Funcionalidades Disponibles:</h3>
+            <h3>Funcionalidades CRUD Disponibles:</h3>
             <ul>
-                <li><strong>CREATE:</strong> Agregar nuevos ingredientes al inventario</li>
-                <li><strong>READ:</strong> Consultar y visualizar ingredientes existentes</li>
-                <li><strong>UPDATE:</strong> Modificar información de ingredientes</li>
-                <li><strong>DELETE:</strong> Eliminar ingredientes del sistema</li>
+                <li><strong>CREATE (INSERT):</strong> Agregar nuevos registros al sistema</li>
+                <li><strong>READ (SELECT):</strong> Consultar y visualizar registros existentes</li>
+                <li><strong>UPDATE:</strong> Modificar información de registros</li>
+                <li><strong>DELETE:</strong> Eliminar registros del sistema</li>
+            </ul>
+        </div>
+        
+        <div class="features">
+            <h3>Tecnologías Utilizadas:</h3>
+            <ul>
+                <li><strong>JPA:</strong> Java Persistence API para mapeo objeto-relacional</li>
+                <li><strong>EJB:</strong> Enterprise JavaBeans (Session Beans - Facade)</li>
+                <li><strong>Servlets:</strong> Controladores para peticiones HTTP</li>
+                <li><strong>JSP + JSTL:</strong> Vistas dinámicas con estilos CSS</li>
+                <li><strong>PostgreSQL:</strong> Base de datos relacional</li>
             </ul>
         </div>
         
         <div class="footer">
             <p>Evidencia de Aprendizaje 2 - Unidad 2</p>
-            <p>Tecnologías: Java EE, JPA, EJB, Servlets, JSP, PostgreSQL</p>
+            <p>Java EE | JPA | EJB | Servlets | JSP | PostgreSQL</p>
         </div>
     </div>
 </body>

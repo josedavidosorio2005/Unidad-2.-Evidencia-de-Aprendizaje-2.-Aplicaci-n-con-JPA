@@ -1,22 +1,36 @@
-# 🛍️ Sistema de Gestión de Productos con JPA
+# 🥘 Sistema de Gestión Sabor Paisa con JPA
 
 ## 📋 Descripción del Proyecto
 
-Aplicación Web Java EE que implementa operaciones CRUD (Create, Read, Update, Delete) para la gestión de productos utilizando **Java Persistence API (JPA)**, **Enterprise JavaBeans (EJB)**, **Servlets** y **JSP**.
+Aplicación Web Java EE que implementa operaciones CRUD (Create, Read, Update, Delete) para la gestión de **Ingredientes** utilizando **Java Persistence API (JPA)**, **Enterprise JavaBeans (EJB)**, **Servlets** y **JSP**.
 
 Este proyecto corresponde a la **Evidencia de Aprendizaje 2 - Unidad 2** y demuestra el uso completo de tecnologías Java Enterprise para persistencia de datos.
 
 ---
 
-## 🎯 Objetivos Cumplidos
+## 🎯 Objetivos Cumplidos según la Rúbrica
 
-- ✅ Mapeo de base de datos PostgreSQL con JPA
-- ✅ Implementación de operaciones CRUD completas
-- ✅ Uso de EJB Session Beans (Patrón Facade)
-- ✅ Servlets para control de peticiones
-- ✅ Formularios JSP interactivos con diseño moderno
-- ✅ Script SQL con datos de prueba
-- ✅ Arquitectura en capas (Modelo-Vista-Controlador)
+### ✅ Mapeo BD (30 puntos)
+- Mapeo idóneo de la base de datos con anotaciones JPA
+- Estructura de paquetes organizada:
+  - `com.universidad.modelo` - Entidades JPA
+  - `com.universidad.ejb` - Session Beans EJB
+  - `com.universidad.servlet` - Servlets controladores
+
+### ✅ Construcción de Servlet (30 puntos)
+- `IngredienteServlet.java` - Controlador para operaciones CRUD
+- Implementa doGet() y doPost() para todas las operaciones
+- Manejo de acciones: listar, nuevo, crear, editar, actualizar, eliminar, ver
+
+### ✅ Archivos EJB (30 puntos)
+- `IngredienteFacade.java` - Session Bean Stateless
+- Implementa patrón Facade para operaciones CRUD
+- Métodos: crear(), editar(), eliminar(), buscarPorId(), buscarTodos()
+
+### ✅ Puntualidad y Entrega (10 puntos)
+- Backup de la base de datos en PostgreSQL
+- Proyecto Java Web completo
+- Documentación README incluida
 
 ---
 
@@ -24,52 +38,51 @@ Este proyecto corresponde a la **Evidencia de Aprendizaje 2 - Unidad 2** y demue
 
 | Tecnología | Versión | Descripción |
 |-----------|---------|-------------|
-| Java | 11+ | Lenguaje de programación |
-| Java EE | 8 | Plataforma empresarial |
+| Java | 17 | Lenguaje de programación (LTS) |
+| Jakarta EE | 9.1 | Plataforma empresarial |
 | JPA | 2.2 | API de persistencia |
-| EclipseLink | 2.7.12 | Proveedor JPA |
 | PostgreSQL | 12+ | Base de datos |
 | Maven | 3.6+ | Gestión de dependencias |
-| Servlets | 4.0 | Controladores web |
-| JSP | 2.3 | Vistas web |
-| JSTL | 1.2 | Etiquetas JSP |
+| Servlets | 5.0 | Controladores web |
+| JSP | 3.0 | Vistas web |
+| JSTL | 2.0 | Etiquetas JSP |
 
 ---
 
 ## 📁 Estructura del Proyecto
 
 ```
-productos-jpa-web/
+Unidad 2. Evidencia de Aprendizaje 2. Aplicación con JPA/
 │
 ├── src/main/java/com/universidad/
 │   ├── modelo/
-│   │   └── Producto.java                    # Entidad JPA (Mapeo de tabla)
+│   │   └── Ingrediente.java               # Entidad JPA (Mapeo de tabla)
 │   ├── ejb/
-│   │   └── ProductoFacade.java              # Session Bean (Lógica de negocio)
+│   │   └── IngredienteFacade.java         # Session Bean EJB (Lógica de negocio)
 │   └── servlet/
-│       └── ProductoServlet.java             # Servlet (Controlador)
+│       └── IngredienteServlet.java        # Servlet (Controlador)
 │
 ├── src/main/webapp/
 │   ├── WEB-INF/
-│   │   └── web.xml                          # Descriptor de despliegue
-│   ├── productos/
-│   │   ├── listar.jsp                       # Vista: Lista de productos (SELECT)
-│   │   ├── formulario.jsp                   # Vista: Formulario (INSERT/UPDATE)
-│   │   └── detalle.jsp                      # Vista: Detalle de producto
+│   │   └── web.xml                        # Descriptor de despliegue
+│   ├── ingredientes/
+│   │   ├── listar.jsp                     # Vista: Lista de ingredientes (SELECT)
+│   │   ├── formulario.jsp                 # Vista: Formulario (INSERT/UPDATE)
+│   │   └── detalle.jsp                    # Vista: Detalle de ingrediente
 │   ├── css/
-│   │   └── estilos.css                      # Estilos CSS personalizados
-│   ├── index.jsp                            # Página principal
-│   └── error.jsp                            # Página de error
+│   │   └── estilos.css                    # Estilos CSS personalizados
+│   ├── index.jsp                          # Página principal
+│   └── error.jsp                          # Página de error
 │
 ├── src/main/resources/META-INF/
-│   └── persistence.xml                      # Configuración de JPA
+│   └── persistence.xml                    # Configuración de JPA
 │
 ├── database/
-│   ├── productos_db.sql                     # Script de creación de BD
-│   └── backup_instrucciones.sql             # Instrucciones de backup
+│   ├── sabor_paisa_db.sql                 # Script de creación de BD (Backup)
+│   └── backup_instrucciones.sql           # Instrucciones de backup
 │
-├── pom.xml                                  # Configuración de Maven
-└── README.md                                # Este archivo
+├── pom.xml                                # Configuración de Maven
+└── README.md                              # Este archivo
 ```
 
 ---
@@ -78,7 +91,7 @@ productos-jpa-web/
 
 ### Requisitos Previos
 
-1. **JDK 11 o superior** instalado
+1. **JDK 17** instalado (versión LTS)
 2. **PostgreSQL 12+** instalado y ejecutándose
 3. **Apache Maven 3.6+** instalado
 4. **Servidor de aplicaciones** (Apache TomEE, Payara, WildFly, GlassFish)

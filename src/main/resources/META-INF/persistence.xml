@@ -7,6 +7,7 @@
     
     <persistence-unit name="ProductosPU" transaction-type="JTA">
         <jta-data-source>ProductosDS</jta-data-source>
+        <class>com.universidad.modelo.Producto</class>
         <class>com.universidad.modelo.Ingrediente</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
