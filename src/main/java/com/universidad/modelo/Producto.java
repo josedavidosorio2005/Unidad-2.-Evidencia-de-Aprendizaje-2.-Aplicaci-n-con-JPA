@@ -19,7 +19,8 @@ import java.util.Date;
     @NamedQuery(name = "Producto.findActivos", query = "SELECT p FROM Producto p WHERE p.activo = true ORDER BY p.nombre")
 })
 public class Producto implements Serializable {
-    
+
+    @Serial
     private static final long serialVersionUID = 1L;
     
     @Id
